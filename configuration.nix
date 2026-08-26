@@ -54,6 +54,7 @@
     isNormalUser = true;
     extraGroups = ["wheel" "networkmanager"]; # wheel = sudo access
     hashedPassword = "REDACTED";
+    shell = pkgs.zsh;
     packages = with pkgs; [
       tree
     ];
@@ -61,6 +62,7 @@
 
   # Programs
   programs.firefox.enable = true;
+  programs.zsh.enable = true;
 
   # Packages
   environment.systemPackages = with pkgs; [
