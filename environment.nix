@@ -12,6 +12,7 @@ rec {
   };
 
   hosts.thinkcentre.tailscaleHostName = "justin-thinkcentre";
+  hosts.elitedesk.tailscaleHostName = "justin-ubuntu";
 
   repository = rec {
     name = "nixos-xps";
