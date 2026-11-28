@@ -13,3 +13,7 @@
 - Keep user, host, locale, canonical path, and other environment values in `environment.nix`; derive related paths there where practical.
 
 - Do not run `nixos-rebuild`, `git commit`, `git push`, or destructive or system-altering commands without confirmation.
+
+## Style
+
+- Write Markdown with one source line per paragraph; do not wrap paragraphs.
