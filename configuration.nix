@@ -57,11 +57,29 @@
     defaultSopsFile = ./secrets/users.yaml;
     age.keyFile = environment.paths.sopsAgeKey;
     secrets."${environment.user.name}-password".neededForUsers = true;
+    secrets.torguard-wireguard-private-key = {};
   };
 
   # Network
   networking.hostName = environment.host.name;
   networking.networkmanager.enable = true;
+  networking.wg-quick.interfaces.torguard = let
+    vpn = environment.vpn.torguard;
+  in {
+    autostart = false;
+    address = [vpn.address];
+    dns = [vpn.dns];
+    inherit (vpn) mtu;
+    privateKeyFile = config.sops.secrets.torguard-wireguard-private-key.path;
+    peers = [
+      {
+        inherit (vpn) publicKey endpoint;
+        allowedIPs = ["0.0.0.0/0"];
+        persistentKeepalive = 25;
+      }
+    ];
+  };
+  networking.firewall.checkReversePath = "loose";
   services.tailscale = {
     enable = true;
     openFirewall = true;
