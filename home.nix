@@ -29,6 +29,7 @@
     rustc
     rustfmt
     rsync
+    sops
     tree
     unzip
     vscode
