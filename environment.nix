@@ -11,6 +11,8 @@ rec {
     system = "x86_64-linux";
   };
 
+  hosts.thinkcentre.tailscaleHostName = "justin-thinkcentre";
+
   repository = rec {
     name = "nixos-xps";
     directory = "${user.homeDirectory}/${name}";
