@@ -8,6 +8,7 @@ Declarative NixOS and home manager configuration for a Dell XPS 15 9500
 - `configuration.nix` - NixOS services, boot, networking, user setup.
 - `home.nix` - home manager packages.
 - `environment.nix` - canonical user, host, environment values.
+- `services/` - custom services.
 - `plasma/` - Plasma desktop, panel, app settings.
 - `nvim/`, `tmux/`, `zsh/` - editor and shell configuration.
 - `secrets/` - sops-encrypted secrets.
