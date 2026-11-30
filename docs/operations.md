@@ -1,9 +1,4 @@
-## TorGuard
-
-- Start: `sudo systemctl start wg-quick-torguard`
-- Stop: `sudo systemctl stop wg-quick-torguard`
-
-### New VPN config
+## New TorGuard VPN config
 
 1. Download the WireGuard config.
 2. Run `sops secrets/users.yaml` and set `torguard-wireguard-private-key` to the config's `PrivateKey`.

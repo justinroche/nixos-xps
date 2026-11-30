@@ -149,8 +149,10 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       shellAliases = {
-        rsc = "rsync -a --no-owner --no-group";
         rebuild = "sudo nixos-rebuild switch --flake $NIXOS_CONFIG_DIR#${environment.host.name}";
+        rsc = "rsync -a --no-owner --no-group";
+        tgstart = "sudo systemctl start wg-quick-torguard";
+        tgstop = "sudo systemctl stop wg-quick-torguard";
       };
 
       initContent = lib.concatStringsSep "\n" [
