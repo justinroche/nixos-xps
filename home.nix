@@ -19,6 +19,7 @@
     curl
     pkgsUnstable.devenv
     glow
+    gnumeric
     kdePackages.kzones
     kdePackages.krdc
     lazygit
