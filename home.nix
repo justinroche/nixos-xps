@@ -23,6 +23,7 @@
     kdePackages.krdc
     lazygit
     nerd-fonts.jetbrains-mono
+    obsidian
     plexamp
     prettier
     cargo
