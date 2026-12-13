@@ -27,6 +27,7 @@
     obsidian
     plexamp
     prettier
+    python3
     cargo
     rustc
     rustfmt
