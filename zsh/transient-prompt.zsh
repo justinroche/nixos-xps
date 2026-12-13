@@ -3,34 +3,19 @@ set_cursor_beam() {
 }
 precmd_functions+=(set_cursor_beam)
 
-zle-line-init() {
+autoload -Uz add-zle-hook-widget
+
+transient_prompt_finish() {
   emulate -L zsh
-
-  if [[ $CONTEXT == start ]]; then
-    while true; do
-      zle .recursive-edit
-      local -i ret=$?
-      [[ $ret == 0 && $KEYS == $'\4' ]] || break
-      [[ -o ignore_eof ]] || exit 0
-    done
-    local saved_prompt=$PROMPT
-    local saved_rprompt=$RPROMPT
-    PROMPT='$(starship module character)'
-    RPROMPT=''
-    zle .reset-prompt
-    PROMPT=$saved_prompt
-    RPROMPT=$saved_rprompt
-
-    if ((ret)); then
-      zle .send-break
-    else
-      zle .accept-line
-    fi
-    return ret
-  fi
-  zle .recursive-edit
+  local saved_prompt=$PROMPT
+  local saved_rprompt=$RPROMPT
+  PROMPT='$(starship module character)'
+  RPROMPT=''
+  zle .reset-prompt
+  PROMPT=$saved_prompt
+  RPROMPT=$saved_rprompt
 }
-zle -N zle-line-init
+add-zle-hook-widget zle-line-finish transient_prompt_finish
 
 zle-keymap-select() {
   zle .reset-prompt
