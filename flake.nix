@@ -24,6 +24,8 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    thinkcentre.url = "git+ssh://git@github.com/justinroche/nixos-thinkcentre";
   };
 
   outputs = {
@@ -36,6 +38,7 @@
     plasma-manager,
     nixvim,
     sops-nix,
+    thinkcentre,
     ...
   }: let
     environment = import ./environment.nix;
@@ -64,6 +67,7 @@
               nixvim.homeModules.nixvim
               plasma-manager.homeModules.plasma-manager
               ./home.nix
+              {home.packages = [thinkcentre.packages.${environment.host.system}.music];}
             ];
           };
         }
