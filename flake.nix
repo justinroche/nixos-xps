@@ -67,7 +67,7 @@
               nixvim.homeModules.nixvim
               plasma-manager.homeModules.plasma-manager
               ./home.nix
-              {home.packages = [thinkcentre.packages.${environment.host.system}.music];}
+              {home.packages = [thinkcentre.packages.${environment.host.system}.defmtn];}
             ];
           };
         }

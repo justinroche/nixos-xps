@@ -416,11 +416,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1797223775,
-        "narHash": "sha256-GBhUrHDI159TC7M/VC/utNCrYdlHFM6VnVRVIOrdOeQ=",
+        "lastModified": 1797296010,
+        "narHash": "sha256-2KOwD28wQ42QyBf6tcnKkI57pY18pn4rBEacTJ9aNnI=",
         "ref": "refs/heads/main",
-        "rev": "75c6e4514968d18f331589b841ad58c3558235a3",
-        "revCount": 141,
+        "rev": "1c723e43b637b2e1486c0ce5e6d35d5bb039db61",
+        "revCount": 145,
         "type": "git",
         "url": "ssh://git@github.com/justinroche/nixos-thinkcentre"
       },
