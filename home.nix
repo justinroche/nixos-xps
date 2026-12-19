@@ -15,23 +15,23 @@
 
   home.packages = with pkgs; [
     alejandra
+    cargo
     codex
     curl
-    pkgsUnstable.devenv
     glow
     gnumeric
-    kdePackages.kzones
     kdePackages.krdc
+    kdePackages.kzones
     lazygit
     nerd-fonts.jetbrains-mono
     obsidian
+    pkgsUnstable.devenv
     plexamp
     prettier
     python3
-    cargo
+    rsync
     rustc
     rustfmt
-    rsync
     sops
     tree
     unzip
@@ -147,6 +147,23 @@
       ];
     };
 
+    yazi = {
+      enable = true;
+      enableZshIntegration = true;
+      settings = {
+        mgr = {
+          show_hidden = true;
+          sort_by = "natural";
+          sort_dir_first = true;
+        };
+      };
+    };
+
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     zsh = {
       enable = true;
       autosuggestion.enable = true;
@@ -164,23 +181,6 @@
         (builtins.readFile ./zsh/transient-prompt.zsh)
         (builtins.readFile ./zsh/devenv-hook.zsh)
       ];
-    };
-
-    zoxide = {
-      enable = true;
-      enableZshIntegration = true;
-    };
-
-    yazi = {
-      enable = true;
-      enableZshIntegration = true;
-      settings = {
-        mgr = {
-          show_hidden = true;
-          sort_by = "natural";
-          sort_dir_first = true;
-        };
-      };
     };
   };
 }
