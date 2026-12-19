@@ -16,7 +16,8 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix";
+      # Pinned: later revisions need a newer rustc than nixos-26.05 provides
+      url = "github:catppuccin/nix/feac189528d08ca7c46bf1605d84b78ea5fe8263";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
