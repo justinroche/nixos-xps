@@ -34,10 +34,3 @@ Update flake inputs:
 ```sh
 nix flake update <input>
 ```
-
-## Design notes
-
-- Where possible, substantial config text belongs in a dedicated file/directory.
-- Secrets are managed with SOPS and an age key kept outside the repo.
-- `/boot` is the ext4 boot partition.
-- `/boot/efi` is my shared Windows ESP. GRUB, Plymouth, boot stuff stays on `/boot`.
