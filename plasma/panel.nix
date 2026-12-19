@@ -41,9 +41,7 @@ in {
       }
     ];
 
-    # Plasma stores Kickoff favorites by the generated widget ID. Set the
-    # per-widget global entry after the panel has been created, so the list
-    # stays declarative without hard-coding that transient ID.
+    # Plasma stores Kickoff favorites by the generated widget ID
     startup.desktopScript.kickoff-favorites = {
       priority = 3;
       runAlways = true;
