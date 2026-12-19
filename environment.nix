@@ -34,4 +34,5 @@ rec {
   };
 
   paths.sopsAgeKey = "${user.homeDirectory}/.config/sops/age/keys.txt";
+  paths.loginWallpaper = "/var/lib/login-wallpaper/login.jpg";
 }

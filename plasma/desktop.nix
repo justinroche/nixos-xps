@@ -23,5 +23,10 @@ in {
       path = ["${config.home.homeDirectory}/${settings.wallpaper.directory}"];
       interval = settings.wallpaper.interval;
     };
+
+    kscreenlocker.appearance.wallpaperSlideShow = {
+      path = ["${config.home.homeDirectory}/${settings.wallpaper.directory}"];
+      interval = settings.wallpaper.interval;
+    };
   };
 }

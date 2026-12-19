@@ -79,6 +79,18 @@
   services.desktopManager.plasma6.enable = true;
   services.displayManager.sddm.enable = true;
 
+  # SDDM wallpaper
+  systemd.tmpfiles.rules = [
+    "d ${dirOf environment.paths.loginWallpaper} 0755 ${environment.user.name} users -"
+  ];
+  environment.systemPackages = [
+    (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+      [General]
+      type=image
+      background=${environment.paths.loginWallpaper}
+    '')
+  ];
+
   nixpkgs.config.allowUnfree = true; # required for NVIDIA driver
 
   # Auth
