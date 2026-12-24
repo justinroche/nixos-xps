@@ -41,8 +41,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    thinkcentre = {
-      url = "git+ssh://git@github.com/justinroche/nixos-thinkcentre";
+    # The music library tool. nixos-thinkcentre takes it too; update the two
+    # together (`basin-update` here).
+    basin = {
+      url = "github:justinroche/basin";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -55,7 +58,7 @@
     plasma-manager,
     nixvim,
     sops-nix,
-    thinkcentre,
+    basin,
     ...
   }: let
     environment = import ./environment.nix;
@@ -84,7 +87,7 @@
               nixvim.homeModules.nixvim
               plasma-manager.homeModules.plasma-manager
               ./home.nix
-              {home.packages = [thinkcentre.packages.${environment.host.system}.defmtn];}
+              basin.homeModules.default
             ];
           };
         }

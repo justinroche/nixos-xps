@@ -60,6 +60,12 @@
   programs = {
     bash.enable = true;
 
+    # The music library on the server (the flake input in flake.nix).
+    basin = {
+      enable = true;
+      host = "${environment.user.name}@${environment.hosts.thinkcentre.tailscaleHostName}";
+    };
+
     fd = {
       enable = true;
       hidden = true;
@@ -169,7 +175,7 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       shellAliases = {
-        defmtn-update = "nix flake update thinkcentre --flake $NIXOS_CONFIG_DIR && rebuild";
+        basin-update = "nix flake update basin --flake $NIXOS_CONFIG_DIR && rebuild";
         rebuild = "nixos-rebuild switch --sudo --flake $NIXOS_CONFIG_DIR#${environment.host.name}";
         rsc = "rsync -a --no-owner --no-group";
         tgstart = "sudo systemctl start wg-quick-torguard";
