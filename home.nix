@@ -175,7 +175,6 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       shellAliases = {
-        basin-update = "nix flake update basin --flake $NIXOS_CONFIG_DIR && rebuild";
         rebuild = "nixos-rebuild switch --sudo --flake $NIXOS_CONFIG_DIR#${environment.host.name}";
         rsc = "rsync -a --no-owner --no-group";
         tgstart = "sudo systemctl start wg-quick-torguard";

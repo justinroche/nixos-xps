@@ -42,7 +42,7 @@
     };
 
     # The music library tool. nixos-thinkcentre takes it too; update the two
-    # together (`basin-update` here).
+    # together.
     basin = {
       url = "github:justinroche/basin";
       inputs.nixpkgs.follows = "nixpkgs";
